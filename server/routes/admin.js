@@ -1,0 +1,1 @@
+const r=require('express').Router(),a=require('../middleware/auth'),c=require('../controllers/admin');r.use(a,a.admin);r.get('/stats',c.stats);r.get('/users',c.users);r.delete('/users/:id',c.deleteUser);module.exports=r;

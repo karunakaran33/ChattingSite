@@ -1,0 +1,1 @@
+const r=require('express').Router(),c=require('../controllers/messages'),a=require('../middleware/auth');r.get('/:id',a,c.list);r.get('/:id/search',a,c.search);r.post('/',a,c.create);r.put('/:id',a,c.edit);r.delete('/:id',a,c.remove);r.post('/:id/read',a,c.read);r.post('/:id/delivered',a,c.deliver);module.exports=r;

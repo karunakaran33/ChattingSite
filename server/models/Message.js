@@ -1,0 +1,3 @@
+const mongoose=require('mongoose');
+const schema=new mongoose.Schema({conversation:{type:mongoose.Schema.Types.ObjectId,ref:'Conversation',required:true},sender:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},text:{type:String,default:''},type:{type:String,enum:['text','image','file','audio'],default:'text'},fileUrl:{type:String,default:''},fileName:{type:String,default:''},deliveredTo:[{type:mongoose.Schema.Types.ObjectId,ref:'User'}],readBy:[{type:mongoose.Schema.Types.ObjectId,ref:'User'}],edited:{type:Boolean,default:false},deleted:{type:Boolean,default:false}},{timestamps:true});
+schema.index({conversation:1,createdAt:-1}); schema.index({text:'text'}); module.exports=mongoose.model('Message',schema);

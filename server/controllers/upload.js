@@ -1,0 +1,1 @@
+exports.upload=(req,res)=>{if(!req.file)return res.status(400).json({message:'No file'});res.json({url:req.file.path||req.file.secure_url||`/uploads/${req.file.filename}`,name:req.file.originalname||req.file.filename});};

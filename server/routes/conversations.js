@@ -1,0 +1,1 @@
+const r=require('express').Router(),c=require('../controllers/conversations'),a=require('../middleware/auth');r.get('/',a,c.list);r.post('/direct',a,c.direct);r.post('/group',a,c.group);r.post('/:id/member',a,c.addMember);module.exports=r;
